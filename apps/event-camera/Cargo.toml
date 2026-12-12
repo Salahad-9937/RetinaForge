@@ -1,0 +1,18 @@
+[package]
+name = "event-camera"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+crossbeam-channel.workspace = true
+eframe = { workspace = true, features = ["default_fonts", "glow", "x11", "wayland"] }
+event-camera-core = { path = "../../crates/event-camera-core" }
+event-camera-capture = { path = "../../crates/event-camera-capture" }
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true

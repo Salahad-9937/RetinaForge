@@ -1,0 +1,11 @@
+[package]
+name = "event-camera-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+image.workspace = true
+serde.workspace = true

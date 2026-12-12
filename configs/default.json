@@ -1,0 +1,14 @@
+{
+  "contrast_threshold": 0.15,
+  "sensitivity": 1.0,
+  "exposure": 1.0,
+  "gamma": 1.0,
+  "attention_x": 0.5,
+  "attention_y": 0.5,
+  "attention_radius": 0.75,
+  "attention_gain": 1.0,
+  "attention_visualization": 0.25,
+  "max_events_per_pixel": 8,
+  "max_events_per_frame": 250000,
+  "target_fps": 60
+}
