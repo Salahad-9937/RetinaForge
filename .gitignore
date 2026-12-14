@@ -1,3 +1,29 @@
+
+# Rust build artifacts
 /target/
+
+# Generated distribution artifacts
+/dist/
+
+# Logs and temporary files
 *.log
 *.tmp
+
+# Project-management runtime state
+/.project/.pems.lock
+/.project/.transaction
+/.project/.transaction.*
+/.project/*.tmp.*
+/.project/registers/*.tmp.*
+/.project/.pems-transaction
+/.project/.pems-transaction.*
+/.project/.transaction-plan-backup/
+
+# Evidence provenance runtime lock
+/.project/.evidence.lock
+
+# Runtime lock and recovery staging
+/.project/.lock/
+/.project/.schema-version.tmp.*
+/.pems-restore.*
+/.project.restore-previous

@@ -1,0 +1,18 @@
+RetinaForge 0.1.24 — final integrated regression result
+
+Integrated management suite: 138 checks passed.
+- Project manager: 45.
+- PEMS: 24.
+- Audit lifecycle: 12.
+- Dependency workflow: 10.
+- Policy: 10.
+- Supply-chain and SBOM fixture: 19, zero failures. Includes rejection of an altered lockfile source SHA and a mutable main-branch URL.
+- Recovery: 14.
+- Lockfile bootstrap orchestration: 2.
+- Run wrapper: 2.
+
+All 23 shell scripts passed bash -n. Project, PEMS, and evidence validators passed. Requirement traceability passed with zero registered requirements and zero gaps. CI, release, and Dependabot YAML parsing passed. The JSON configuration parsed successfully.
+
+Cargo.lock bootstrap uses immutable main commit 39ad44b297ac186e51a67a0ae224e9aa3b5bf80f and verifies Git blob SHA-1 fcab148c98ed9644ee5287916b0ab6c7a9a63c78 before changing only three local workspace package versions to 0.1.24. CI/release continue to require the lockfile to exist in the committed tree and do not regenerate it.
+
+Rust validation remains unexecuted: no Rust/Cargo executable is available in the editing environment and external hosts cannot be resolved from its local shell. The lockfile download/seed was inspected but not run. The user host must run install-deps.sh, build.sh, and verify.sh; then review and commit Cargo.lock. PEMS-010 remains IN_PROGRESS until locked build, formatting, Clippy, tests, cargo-audit, cargo-deny, and lockfile review succeed.

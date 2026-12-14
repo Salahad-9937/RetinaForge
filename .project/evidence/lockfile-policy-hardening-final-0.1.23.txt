@@ -1,0 +1,36 @@
+RetinaForge 0.1.23 — final Cargo lockfile policy hardening verification
+
+Implemented
+- CI and release no longer generate a fresh Cargo dependency graph per run.
+- Both workflows require a non-empty, reviewed workspace Cargo.lock and fail closed when it is absent.
+- CI, release, local build, and local verification Cargo commands use --locked.
+- Supply-chain policy validates CI/release lockfile gates, locked audit/license/test/build/Clippy operations, local build/verify enforcement, and absence of per-run lockfile generation.
+- SBOM and engineering documentation now describe the committed-lockfile prerequisite.
+
+Regression results
+- Project manager: 45 passed.
+- PEMS registers: 24 passed.
+- Impact mapping: 3 passed.
+- Audit lifecycle: 12 passed.
+- Dependency workflow: 10 passed.
+- Policy: 9 passed.
+- Supply-chain: 17 passed.
+- Recovery/resilience: 14 passed.
+- Total: 134 passed, 0 failed.
+- Bash syntax: 20 scripts passed.
+- GitHub Actions and Dependabot YAML parsing: passed.
+- Project validation: passed.
+- PEMS validation: passed.
+- Policy validation: passed.
+- Traceability check: passed (0 requirements registered, 0 gaps).
+
+Unresolved blocker
+- Cargo and rustc are unavailable in the editing environment.
+- crates.io cannot be reached because DNS/network resolution is unavailable.
+- Cargo.lock has not been generated, reviewed, or committed; it was not fabricated.
+- Static supply-chain check correctly fails closed because Cargo.lock is absent.
+- Rust build, Clippy, Rust tests, cargo-audit, and cargo-deny were not run.
+
+Project state
+- PEMS-010 is BLOCKED until the pinned Rust 1.88.0 toolchain and crates.io access are available to generate and review Cargo.lock and run all locked validation.
+- PEMS-007 is REVIEW_REQUIRED because its workflow controls were changed and need re-acceptance after the lockfile is supplied.

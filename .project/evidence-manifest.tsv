@@ -1,0 +1,13 @@
+id	kind	locator	sha256	captured_at
+EVD-PEMS-022	file	.project/evidence/management-audit-0.1.22.txt	be8547b868b6906d2e54578e5071ba0ac953199f9e801faaa4a690d5a70e3ded	2026-12-12T19:21:56Z
+EVD-PEMS-023	file	.project/evidence/finding-reconciliation-0.1.22.txt	368b99494841074ba1b4b424429b2acb06784f91f30916536f57b67cb54b5f3f	2026-12-12T19:22:13Z
+EVD-PEMS-024	file	.project/evidence/management-audit-0.1.22-final.txt	7949fe22efa4389912418ab594cd8c0561db4d88e7f1bb0065d0288a16ae3b23	2026-12-12T19:23:42Z
+EVD-PEMS-025	file	.project/evidence/followup-link-0.1.22.txt	7ab4df1fba75f3bfa10cc4d0b04c8b41c55f493ea8fb3fd043bf3f8b38ecb391	2026-12-12T19:24:46Z
+EVD-PEMS-026	file	.project/evidence/lockfile-policy-hardening-0.1.23.txt	6557ad6abceefc2ef5d58aea47e5b1c1907e2fb305e8a58460b904030a72e41e	2026-12-12T19:48:50Z
+EVD-PEMS-027	file	.project/evidence/lockfile-policy-hardening-final-0.1.23.txt	0aba0e126a62f9abd2f2796f4721ee6a40eedefad5161fcb3edc15a884abf19e	2026-12-12T19:49:42Z
+EVD-PEMS-028	file	.project/evidence/bootstrap-and-management-tests-0.1.24.txt	1c06aa331bb1976d4e3c25123a0cb50320cea79768e67293efa846c04b7fba0a	2026-12-13T18:38:35Z
+EVD-PEMS-029	file	.project/evidence/integrated-regression-0.1.24.txt	cf1aed56232350a01f8571d156752e89981c8f765fb385ed234eeea35d738d94	2026-12-13T18:40:20Z
+EVD-PEMS-030	file	.project/evidence/lockfile-bootstrap-design-0.1.24.txt	c0b13334d701fd60a34776cc1e91cd4cf6f7b74fcabf408f0d9d40ee60cde1ab	2026-12-13T18:42:19Z
+EVD-PEMS-031	file	.project/evidence/final-static-validation-0.1.24.txt	5f6d6ebe32d97664d5af973e137eb504ad042f580bcd3550d5effbd563865356	2026-12-13T18:42:40Z
+EVD-PEMS-032	file	.project/evidence/final-regression-0.1.24.txt	6d420644ed9ca477ed6cf6698917eafb745d236131d8dade9a4c48af930d2215	2026-12-13T18:43:40Z
+EVD-PEMS-033	file	.project/evidence/cargo-native-resolution-0.1.25.txt	894b33a4f55dd151b3b67d26ee67ce0f45789ac04409edfc6f4dec5c5fbee5ad	2026-12-13T20:37:28Z

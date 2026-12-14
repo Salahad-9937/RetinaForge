@@ -10,28 +10,58 @@ permissions:
 
 jobs:
   quality:
-    name: Format, lint, test and build (Linux)
+    name: Quality, dependency and supply-chain checks (Linux)
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.2.2
+        with:
+          persist-credentials: false
       - name: Install native dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config clang libclang-dev \
             libxcb1-dev libxrandr-dev libdbus-1-dev libpipewire-0.3-dev \
             libwayland-dev libegl-dev libxkbcommon-dev libssl-dev
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-      - name: Format
+      - name: Install pinned Rust toolchain
         run: |
-          cargo fmt --all
-          cargo fmt --all -- --check
+          rustup toolchain install 1.89.0 --profile minimal --component rustfmt --component clippy
+          rustup default 1.89.0
+          rustc --version
+          cargo --version
+      - name: Resolve workspace dependencies (Cargo creates Cargo.lock when absent)
+        run: cargo build --workspace
+      - name: Install pinned dependency security tools
+        run: |
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo install cargo-deny --version 0.22.3 --locked
+      - name: Dependency vulnerability audit
+        run: cargo --locked audit --deny warnings
+      - name: Dependency license and source policy
+        run: cargo --locked deny check
+      - name: Generate SPDX SBOM
+        run: scripts/ci/sbom.sh dist/retinaforge.spdx.json
+      - name: Validate supply-chain workflow policy
+        run: scripts/ci/supply-chain.sh check
+      - name: Application script regression tests
+        run: scripts/tests/application/run-all.sh
+      - name: CI policy regression tests
+        run: scripts/tests/ci/run-all.sh
+      - name: Engineering-tool regression tests
+        run: scripts/tests/engineering/run-all.sh
+      - name: Recovery and transaction resilience tests
+        run: scripts/tests/engineering/test-resilience.sh
+      - name: Validate project management state and requirement traceability
+        run: |
+          scripts/engineering/project.sh validate
+          scripts/engineering/pems.sh validate
+          scripts/engineering/pems.sh trace check
+      - name: Format
+        run: cargo --locked fmt --all -- --check
       - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo --locked clippy --workspace --all-targets -- -D warnings
       - name: Tests
-        run: cargo test --workspace
+        run: cargo --locked test --workspace
       - name: Release build
-        run: cargo build --release --workspace
+        run: cargo --locked build --release --workspace

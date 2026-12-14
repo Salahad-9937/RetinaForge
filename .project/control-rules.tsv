@@ -1,0 +1,12 @@
+path_pattern	control_id	rationale
+.github/workflows/**	CTL-CI	CI workflow changed
+.github/workflows/**	CTL-RELEASE	Release workflow changed
+Cargo.toml	CTL-DEPENDENCIES	Cargo manifest changed
+Cargo.lock	CTL-DEPENDENCIES	Cargo lockfile changed
+crates/**	CTL-ARCHITECTURE	Core or capture implementation changed
+crates/**	CTL-PERFORMANCE	Core or capture implementation changed
+apps/**	CTL-ARCHITECTURE	Application implementation changed
+apps/**	CTL-OPERATIONS	Application runtime behavior changed
+docs/**	CTL-DOCUMENTATION	Project documentation changed
+scripts/**	CTL-CI	Engineering scripts changed
+scripts/**	CTL-SECURITY	Engineering scripts changed

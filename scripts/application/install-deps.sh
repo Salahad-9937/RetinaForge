@@ -2,6 +2,7 @@
 set -Eeuo pipefail
 
 say() { printf '\n==> %s\n' "$*"; }
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 need_sudo=0
 if [[ ${EUID:-$(id -u)} -ne 0 ]]; then need_sudo=1; fi
 run_root() {
@@ -44,19 +45,22 @@ else
   exit 1
 fi
 
-say "Проверка Rust toolchain"
+say "Установка закреплённого Rust toolchain проекта"
 if ! command -v rustup >/dev/null 2>&1; then
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
 fi
 # shellcheck disable=SC1091
 source "${CARGO_HOME:-$HOME/.cargo}/env"
-rustup toolchain install stable --profile minimal
-rustup default stable
-rustup component add rustfmt clippy
+TOOLCHAIN="$(sed -n 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$ROOT/rust-toolchain.toml")"
+if [[ -z "$TOOLCHAIN" ]]; then
+  echo "Не удалось прочитать channel из rust-toolchain.toml" >&2
+  exit 1
+fi
+rustup toolchain install "$TOOLCHAIN" --profile minimal --component rustfmt --component clippy
 
-say "Зависимости установлены"
-echo "Rust: $(rustc --version)"
-echo "Cargo: $(cargo --version)"
-echo
-echo "Установка не выполняет сборку проекта. Для сборки запусти: ./scripts/build.sh"
-echo "После успешной сборки запуск GUI: ./scripts/run.sh"
+say "Проверка Rust toolchain проекта"
+rustup run "$TOOLCHAIN" rustc --version
+rustup run "$TOOLCHAIN" cargo --version
+printf '\nГлобальный Rust toolchain пользователя не изменён.\n'
+printf 'Установка не выполняет сборку проекта. Для сборки запусти: ./scripts/application/build.sh\n'
+printf 'После успешной сборки запуск GUI: ./scripts/application/run.sh\n'

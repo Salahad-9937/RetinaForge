@@ -1,0 +1,27 @@
+RetinaForge 0.1.22 integrated PEMS audit
+Regression suite summary:
+All 45 regression checks passed.
+PEMS regression tests: 24 passed
+Audit regression tests: 12 passed
+Workflow regression tests: 10 passed
+Policy regression tests: 9 passed
+Supply-chain tests: 12 passed, 0 failed
+Resilience regression tests: 13 passed
+
+Additional checks:
+Bash syntax: 20 scripts PASS
+Supply-chain workflow policy: PASS
+Project state validation: PASS
+PEMS validation: PASS
+Traceability check: PASS (0 requirements registered; no trace gaps)
+JSON configuration parse: PASS
+GitHub workflow and Dependabot YAML parse: PASS
+
+Known unresolved items:
+FND-LOCKFILE remains OPEN: Cargo.lock is not committed; independent CI runs may resolve different dependency graphs.
+Rust build, Clippy, Cargo audit, Cargo deny, and Rust tests were not run locally because cargo/rustc are unavailable. CI configuration exists but has not been executed in this environment.
+
+Recovery-specific checks:
+Reject invalid state archive before replacement: PASS
+Reject symbolic link archive: PASS
+Preserve active state after failed restore: PASS

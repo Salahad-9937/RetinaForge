@@ -1,0 +1,10 @@
+RetinaForge 0.1.22 unresolved finding follow-up
+
+Finding: FND-LOCKFILE
+Status: OPEN
+Related remediation task: PEMS-010
+Task title: Зафиксировать воспроизводимый граф Cargo-зависимостей
+Task state: PLANNED / PENDING / CURRENT
+Readiness: READY (dependency PEMS-007 is DELIVERED / PASSED / CURRENT)
+
+Closure is intentionally deferred until Cargo.lock is generated with the actual workspace toolchain, reviewed, committed, and used by locked build/test/security checks. No lockfile or successful Cargo validation is fabricated in this release.

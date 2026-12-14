@@ -1,0 +1,37 @@
+RetinaForge 0.1.24 — immutable Cargo.lock bootstrap design and final static regression evidence
+
+Dependency baseline:
+- Read-only GitHub main commit: 39ad44b297ac186e51a67a0ae224e9aa3b5bf80f.
+- Cargo.lock Git blob SHA-1: fcab148c98ed9644ee5287916b0ab6c7a9a63c78.
+- The baseline lockfile contains ashpd 0.14.3, uuid 1.29.3, zbus 6.6.0, zbus_macros 6.6.0, and zbus_utils 6.2.0; these require Rust 1.89.
+- The lockfile seed downloads only from the immutable commit URL, verifies the Git blob SHA-1 before modification, then updates only the three local workspace package versions to 0.1.24.
+- The seed refuses to overwrite an existing non-empty lockfile or an empty existing file. CI/release still require the resulting lockfile to be present in the committed source tree and never regenerate it.
+- Workspace MSRV and rust-toolchain.toml are aligned to Rust 1.89.0. install-deps.sh installs that pin without changing the user's global rustup default.
+
+Final integrated regression results: 137 checks passed.
+- Project manager: 45.
+- PEMS registers/evidence: 24.
+- Audit lifecycle: 12.
+- Dependency workflow: 10.
+- Policy: 10.
+- Supply-chain/SBOM fixture: 18, zero failures.
+- Recovery/migration: 14.
+- Lockfile bootstrap orchestration: 2.
+- Run wrapper: 2.
+
+Additional validation:
+- Bash syntax: all 22 scripts passed.
+- project.sh validate: PASS.
+- pems.sh validate: PASS.
+- pems.sh trace check: PASS (0 registered requirements, 0 gaps).
+- evidence.sh validate: PASS.
+- CI/release/Dependabot YAML parsing: PASS.
+- configs/default.json JSON parsing: PASS.
+- policy.sh no-argument invocation: usage and exit 0.
+- run.sh missing-binary invocation: explicit diagnostic and build instruction.
+
+Not executed / not claimed:
+- This editing environment has no Rust/Cargo executable and cannot resolve GitHub or crates.io hosts from its local shell.
+- The pinned lockfile seed was not downloaded/executed here; its source commit, blob SHA, package entries, and transformation logic were inspected through read-only GitHub access.
+- Rust format, Clippy, unit tests, release build, cargo-audit, and cargo-deny remain pending execution on the user's host after install-deps.sh.
+- PEMS-010 remains IN_PROGRESS. Completion requires successful lockfile seeding, Cargo locked build/test/security checks, and review of the generated Cargo.lock before the user commits it.

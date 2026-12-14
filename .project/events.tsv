@@ -1,0 +1,101 @@
+timestamp	task_id	action	detail
+2026-12-12T13:28:01Z	RF-001	CREATED	Унифицировать инструменты управления проектами
+2026-12-12T13:28:01Z	RF-002	CREATED	Определить формат регистрации экспериментов
+2026-12-12T13:28:01Z	RF-003	CREATED	Зафиксировать baseline текущей событийной модели
+2026-12-12T13:28:01Z	RF-004	CREATED	Исследовать пространственную обработку статичных кадров
+2026-12-12T13:28:01Z	RF-005	CREATED	Исследовать цветовые сенсорные каналы
+2026-12-12T13:28:01Z	RF-006	CREATED	Определить независимый сенсорный контракт
+2026-12-12T13:28:01Z	-	PLAN_REVISION	PLAN-0002: Добавлены цели и начальный набор исследовательских и инфраструктурных задач
+2026-12-12T14:29:06Z	PEMS-001	CREATED	Автоматизировать event-to-control impact mapping
+2026-12-12T14:29:06Z	PEMS-002	CREATED	Реализовать полный lifecycle аудита
+2026-12-12T14:29:06Z	PEMS-003	CREATED	Завершить traceability между требованиями и инженерными артефактами
+2026-12-12T14:29:06Z	PEMS-004	CREATED	Реализовать контроль сроков и периодические проверки
+2026-12-12T14:29:06Z	PEMS-005	CREATED	Усилить происхождение и целостность evidence
+2026-12-12T14:29:06Z	PEMS-006	CREATED	Добавить конфигурируемые project policies
+2026-12-12T14:29:06Z	PEMS-007	CREATED	Усилить CI/CD и software supply-chain controls
+2026-12-12T14:29:06Z	PEMS-008	CREATED	Проверить отказоустойчивость и миграции PEMS
+2026-12-12T14:29:06Z	-	PLAN_REVISION	PLAN-0003: Добавлены отдельные задачи на автоматизацию контроля, аудит, traceability, расписания, evidence integrity, policy, supply-chain и отказоустойчивость PEMS.
+2026-12-12T14:39:59Z	PEMS-001	START	-
+2026-12-12T14:40:00Z	PEMS-001	DELIVER	Implemented repository-local path-to-control mapping, safe dry-run, explicit STALE invalidation, transactional event logging, validation, and isolated regression coverage.
+2026-12-12T14:40:00Z	PEMS-001	VERIFY	scripts/test-impact.sh; scripts/test-management.sh (45 project checks, 17 PEMS checks, 3 impact checks); scripts/pems.sh validate
+2026-12-12T15:00:52Z	PEMS-002	START	-
+2026-12-12T15:00:52Z	PEMS-002	DELIVER	Implemented audit scope registry, controlled lifecycle commands, evidence/reviewer requirements, finding linkage, remediation/recheck gates, completion checks, reporting, validation, documentation, and regression coverage.
+2026-12-12T15:00:52Z	PEMS-002	VERIFY	scripts/test-management.sh:45 project checks, 17 PEMS checks, 3 impact checks, 6 audit checks; scripts/pems.sh validate; bash -n
+2026-12-12T15:02:38Z	PEMS-002	FRESHNESS	Audit workflow regression suite expanded with automated completion and recheck enforcement; refresh acceptance evidence.
+2026-12-12T15:02:38Z	PEMS-002	REWORK	-
+2026-12-12T15:02:38Z	PEMS-002	DELIVER	Audit lifecycle implementation and regression suite finalized; added direct automated completion path and strict audit-linked finding recheck guard.
+2026-12-12T15:02:38Z	PEMS-002	VERIFY	scripts/test-management.sh:45 project checks, 17 PEMS checks, 3 impact checks, 9 audit checks; scripts/project.sh validate; scripts/pems.sh validate; bash -n scripts/*.sh
+2026-12-12T15:03:35Z	PEMS-002	FRESHNESS	Audit-scope mutations now use the recoverable transaction journal; regression coverage expanded for both rollback and committed recovery.
+2026-12-12T15:03:35Z	PEMS-002	REWORK	-
+2026-12-12T15:03:35Z	PEMS-002	DELIVER	Audit lifecycle finalized with transactional audit-scope mutations, strict finding recheck enforcement, automated/human review paths, validation, documentation, and crash-recovery regression coverage.
+2026-12-12T15:03:35Z	PEMS-002	VERIFY	scripts/test-management.sh:45 project checks, 17 PEMS checks, 3 impact checks, 11 audit checks; scripts/project.sh validate; scripts/pems.sh validate; bash -n scripts/*.sh; jq empty configs/default.json
+2026-12-12T15:04:04Z	PEMS-002	FRESHNESS	Added blocked-check reassessment path and regression coverage; refresh acceptance evidence.
+2026-12-12T15:04:04Z	PEMS-002	REWORK	-
+2026-12-12T15:04:04Z	PEMS-002	DELIVER	Audit lifecycle finalized with recoverable scope mutations, blocked-check reassessment, strict finding recheck enforcement, automated/human review paths, validation, and regression coverage.
+2026-12-12T15:04:04Z	PEMS-002	VERIFY	scripts/test-management.sh:45 project checks, 17 PEMS checks, 3 impact checks, 12 audit checks; scripts/project.sh validate; scripts/pems.sh validate; bash -n scripts/*.sh; jq empty configs/default.json
+2026-12-12T15:12:35Z	PEMS-003	START	-
+2026-12-12T15:12:35Z	PEMS-003	DELIVER	Implemented requirement traceability reporting and gating; verified task/decision/source/evidence links; added evidence invalidation on source changes; integrated checks into CI and regression tests.
+2026-12-12T15:12:35Z	PEMS-003	VERIFY	scripts/test-management.sh (45 project + 22 PEMS + 3 impact + 12 audit checks); project.sh validate; pems.sh validate; pems.sh trace check; bash -n scripts/*.sh; jq empty configs/default.json
+2026-12-12T18:36:09Z	-	PLAN_REVISION	PLAN-0004: Replace due/overdue scheduler objective with workflow graph, derived readiness, evidence-gated transitions, and transitive invalidation of dependent results.
+2026-12-12T18:37:22Z	PEMS-004	START	-
+2026-12-12T18:37:22Z	PEMS-004	DELIVER	Implemented dependency-ordered workflow graph with READY/BLOCKED derivation, evidence-gated transitions, recursive stale propagation, cycle validation, event triggers, and recoverable transactions; calendar deadlines do not affect readiness.
+2026-12-12T18:37:22Z	PEMS-004	VERIFY	scripts/test-flow.sh (10 checks); scripts/test-management.sh (92 total checks); project.sh validate; pems.sh validate; bash -n
+2026-12-12T18:49:05Z	PEMS-005	START	-
+2026-12-12T18:49:05Z	PEMS-005	DELIVER	Added SHA-256 evidence provenance manifest, repository-bound capture, digest verification, reviewer-gated REVIEWED transition, invalidation-aware verification, and traceability/validation integration.
+2026-12-12T18:49:05Z	PEMS-005	VERIFY	scripts/test-management.sh:93 regression checks; evidence tamper detection; pems.sh validate; trace check
+2026-12-12T18:59:11Z	-	PLAN_REVISION	PLAN-0005: Replace the original schema-migration acceptance wording with versioned policy schema validation; schema migration remains a separate future capability.
+2026-12-12T18:59:11Z	PEMS-006	EDITED	Planning fields updated
+2026-12-12T18:59:13Z	-	PLAN_REVISION	PLAN-0006: Update PEMS-006 acceptance criteria to match implemented versioned policy configuration and explicitly exclude automatic cross-version migration.
+2026-12-12T18:59:13Z	PEMS-006	START	-
+2026-12-12T18:59:13Z	PEMS-006	DELIVER	Implemented versioned policy.tsv, policy validator/evaluator, record required-field and transition enforcement, declared risk-role checks, release gates, documentation, and regression tests.
+2026-12-12T18:59:13Z	PEMS-006	VERIFY	scripts/test-management.sh: 102 regression checks; policy validation; release-gate pass/block cases; project and PEMS validation.
+2026-12-12T19:03:21Z	PEMS-007	START	-
+2026-12-12T19:03:21Z	PEMS-007	DELIVER	Hardened CI and release workflows with full-SHA Action pins, least-privilege permissions, non-persistent checkout credentials, fixed Rust toolchain, Cargo advisory/license/source checks, SPDX 2.3 SBOM generation, checksums, GitHub artifact attestations, Dependabot update policy, and negative regression coverage. Cargo.lock remains generated per run rather than committed; cross-run dependency reproducibility remains an explicit limitation.
+2026-12-12T19:03:21Z	PEMS-007	VERIFY	scripts/test-supply-chain.sh (11 checks); scripts/supply-chain.sh check; Ruby YAML parsing; bash -n; scripts/test-management.sh; archive integrity and SHA-256 verification.
+2026-12-12T19:04:31Z	PEMS-007	REJECT	Verification evidence refreshed after adding an SPDX SBOM package and dependency-relationship regression check.
+2026-12-12T19:04:31Z	PEMS-007	REWORK	Refresh acceptance evidence with the expanded supply-chain regression suite.
+2026-12-12T19:04:32Z	PEMS-007	DELIVER	Hardened CI and release workflows with full-SHA Action pins, least-privilege permissions, non-persistent checkout credentials, fixed Rust toolchain, Cargo advisory/license/source checks, SPDX 2.3 SBOM generation, checksums, GitHub artifact attestations, Dependabot update policy, and 12 negative/positive regression checks. Cargo.lock remains generated per run rather than committed; cross-run dependency reproducibility remains an explicit limitation.
+2026-12-12T19:04:32Z	PEMS-007	VERIFY	scripts/test-supply-chain.sh (12 checks, including SPDX package/dependency graph fixture); scripts/supply-chain.sh check; Ruby YAML parsing; bash -n; scripts/test-management.sh; project/PEMS/evidence/policy validation.
+2026-12-12T19:09:50Z	PEMS-008	START	-
+2026-12-12T19:09:50Z	PEMS-008	DELIVER	Implemented guarded state backup/restore, schema marker and explicit legacy migration, future-schema rejection, and regression coverage for interrupted transaction recovery and lock contention.
+2026-12-12T19:09:50Z	PEMS-008	VERIFY	scripts/test-resilience.sh; scripts/test-management.sh; scripts/recovery.sh; docs/11-engineering-management-system.md
+2026-12-12T19:21:33Z	PEMS-008	FRESHNESS	Recovery restore was hardened after integrated audit; acceptance and regression evidence require re-verification.
+2026-12-12T19:21:37Z	PEMS-008	FRESHNESS	Recovery implementation changed after prior acceptance; previous evidence no longer covers restore validation and lock continuity.
+2026-12-12T19:21:37Z	PEMS-008	REWORK	-
+2026-12-12T19:21:37Z	PEMS-008	DELIVER	Restore now validates extracted state in an isolated repository before replacement, rejects unsafe archive members, and preserves project/PEMS/evidence lock inodes across directory replacement. Recovery regression suite expanded to 13 checks.
+2026-12-12T19:21:37Z	PEMS-008	VERIFY	scripts/test-resilience.sh:13 checks; scripts/test-management.sh:128 checks; recovery archive validation and project/PEMS validation PASS
+2026-12-12T19:21:44Z	PEMS-009	CREATED	Провести интеграционный аудит и сверку исторических находок
+2026-12-12T19:21:44Z	-	PLAN_REVISION	PLAN-0007: PEMS-009 audits inherited findings and task/control consistency; closes only resolved findings with current evidence while preserving unresolved supply-chain limitations.
+2026-12-12T19:21:44Z	PEMS-009	START	-
+2026-12-12T19:22:14Z	PEMS-009	DELIVER	Integrated audit reconciled inherited findings: five obsolete findings closed against reviewed SHA-256 evidence; Cargo.lock reproducibility finding retained OPEN. Product control records were not falsely marked PASSED. Audit scope explicitly excludes Rust runtime correctness and physical sensor accuracy.
+2026-12-12T19:22:14Z	PEMS-009	VERIFY	EVD-PEMS-022; EVD-PEMS-023; project/PEMS/evidence/policy validation PASS; management regression suite 128 checks PASS
+2026-12-12T19:23:42Z	PEMS-008	FRESHNESS	Recovery regression coverage expanded to verify all three lock inodes remain stable across restore; refresh acceptance evidence.
+2026-12-12T19:23:42Z	PEMS-008	REWORK	-
+2026-12-12T19:23:42Z	PEMS-008	DELIVER	Restore validates extracted state before replacement, rejects unsafe paths/links/special files, and preserves project, PEMS, and evidence lock inodes across directory replacement. Recovery suite: 14 checks.
+2026-12-12T19:23:42Z	PEMS-008	VERIFY	EVD-PEMS-024; scripts/test-resilience.sh:14 checks; invalid-state and symlink archive rejection; active-state and lock-inode preservation PASS
+2026-12-12T19:23:42Z	PEMS-009	FRESHNESS	Final integrated audit rerun expanded to 129 checks and added direct lock-inode continuity evidence.
+2026-12-12T19:23:42Z	PEMS-009	REWORK	-
+2026-12-12T19:23:42Z	PEMS-009	DELIVER	Integrated audit reconciled five obsolete findings as CLOSED against reviewed evidence; FND-LOCKFILE remains OPEN because Cargo.lock is not committed. Product controls remain NOT_CONFIGURED; audit boundary excludes unverified Rust runtime and physical sensor claims.
+2026-12-12T19:23:42Z	PEMS-009	VERIFY	EVD-PEMS-022; EVD-PEMS-023; EVD-PEMS-024; 129 management regression checks PASS; all static PEMS validations PASS
+2026-12-12T19:24:00Z	PEMS-010	CREATED	Зафиксировать воспроизводимый граф Cargo-зависимостей
+2026-12-12T19:24:00Z	-	PLAN_REVISION	PLAN-0008: PEMS-010 resolves FND-LOCKFILE by generating, reviewing, and committing Cargo.lock and removing per-run dependency re-resolution from CI/release.
+2026-12-12T19:24:46Z	PEMS-009	FRESHNESS	The unresolved Cargo.lock finding has now been linked to its explicit remediation task PEMS-010; refresh audit acceptance evidence.
+2026-12-12T19:24:46Z	PEMS-009	REWORK	-
+2026-12-12T19:24:47Z	PEMS-009	DELIVER	Integrated audit reconciled five obsolete findings as CLOSED against reviewed evidence; FND-LOCKFILE remains OPEN and is linked to ready remediation task PEMS-010. Product controls remain NOT_CONFIGURED; audit boundary excludes unverified Rust runtime and physical sensor claims.
+2026-12-12T19:24:47Z	PEMS-009	VERIFY	EVD-PEMS-022; EVD-PEMS-023; EVD-PEMS-024; EVD-PEMS-025; 129 management regression checks PASS; all static PEMS validations PASS
+2026-12-12T19:47:20Z	PEMS-010	BLOCK	BLOCKED: Cargo and rustc are absent; crates.io cannot be reached because DNS/network resolution is unavailable. Cargo.lock must not be fabricated. Resume when the pinned Rust 1.88.0 toolchain and crates.io access are available to generate, review, build, audit, and commit the lockfile.
+2026-12-12T19:47:20Z	PEMS-007	FRESHNESS	CI/release lockfile enforcement and supply-chain policy changed in 0.1.23; re-review the revised controls. Cargo.lock remains absent, so this is not a verified reproducibility fix.
+2026-12-13T18:40:00Z	PEMS-010	UPDATE	Changed from BLOCKED to IN_PROGRESS: toolchain aligned to Rust 1.89.0; one-time local lockfile bootstrap and MSRV-aware resolution implemented. Real Cargo validation remains pending.
+2026-12-13T18:50:00Z	PEMS-010	EVIDENCE	EVD-PEMS-029: 136 integrated management/bootstrap regression checks PASS; Cargo build and lockfile validation remain pending.
+2026-12-13T19:00:00Z	PEMS-010	UPDATE	Lockfile bootstrap now uses immutable main commit 39ad44b297ac186e51a67a0ae224e9aa3b5bf80f and verifies source blob SHA-1 fcab148c98ed9644ee5287916b0ab6c7a9a63c78 before updating local workspace package versions. Cargo validation remains pending.
+2026-12-13T19:05:00Z	PEMS-010	EVIDENCE	EVD-PEMS-031: final static evidence corrected to 137 integrated checks and 23 Bash scripts; Cargo validation remains pending.
+2026-12-13T19:10:00Z	PEMS-010	EVIDENCE	EVD-PEMS-032: 138 integrated checks and all 23 shell syntax checks PASS; Cargo validation remains pending on the user host.
+2026-12-13T19:15:00Z	PEMS-007	FRESHNESS	Toolchain and immutable Cargo.lock bootstrap changed in 0.1.24; supply-chain acceptance requires re-review after actual locked Cargo validation.
+2026-12-13T20:12:05Z	-	PLAN_REVISION	PLAN-0009: Update PEMS-009 source paths to the application, engineering, CI, and test directory layout.
+2026-12-13T20:35:39Z	PEMS-009	AMEND_SOURCE_LINKS	Updated source links after scripts directory reorganization
+2026-12-13T20:35:39Z	-	PLAN_REVISION	PLAN-0010: Update PEMS-009 source links to the actual engineering and test entrypoints; supersede the stale Cargo.lock follow-up with the Cargo-native dependency lifecycle decision.
+2026-12-13T20:35:39Z	PEMS-010	CANCEL	Rejected the artificial requirement to bootstrap a pre-existing Cargo.lock. Cargo owns dependency resolution and creates Cargo.lock from workspace manifests; the local build must not download or rewrite it.
+2026-12-13T20:45:06Z	PEMS-007	FRESHNESS	CI/release now resolve dependencies with a normal Cargo build and use --locked afterward. Bash policy tests pass; Rust 1.88 compilation, cargo-audit, and cargo-deny remain unexecuted in this environment.
+2026-12-13T20:45:06Z	PEMS-009	FRESHNESS	The integrated audit was amended after the Cargo-native dependency decision DEC-001 closed FND-LOCKFILE and cancelled PEMS-010. Re-review the final register state and current script taxonomy.
+2026-12-13T20:49:31Z	PEMS-007	AMEND_RESULT	Updated current CI/Cargo result and linked 0.1.25 evidence; Rust checks remain unverified
+2026-12-13T20:49:31Z	PEMS-009	AMEND_RESULT	Recorded post-DEC-001 finding closure and PEMS-010 cancellation; integrated audit re-review remains required

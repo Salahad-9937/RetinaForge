@@ -1,0 +1,10 @@
+version	kind	key	value
+1	severity	BLOCKER	Release-blocking defect or risk
+1	severity	CRITICAL	Critical correctness or security impact
+1	severity	MAJOR	Material functional or operational impact
+1	severity	MINOR	Limited impact with a viable workaround
+1	severity	INFO	Observation without immediate corrective action
+1	risk-role	OWNER	Person accountable for risk acceptance
+1	required	finding	title,description
+1	required	risk	title,description
+1	transition	*	*

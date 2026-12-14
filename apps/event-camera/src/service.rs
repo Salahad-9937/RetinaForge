@@ -39,7 +39,7 @@ pub fn run(source: CaptureSource, config_path: Option<&Path>, socket_path: Optio
     let socket = socket_path.map(Path::to_path_buf).unwrap_or_else(default_socket_path);
     let capture = start_capture(source)?;
     let _socket_guard = start_control_socket(&socket, commands_tx, Arc::clone(&shared_config))?;
-    eprintln!("EventCamera control socket: {}", socket.display());
+    eprintln!("RetinaForge control socket: {}", socket.display());
     eprintln!("Set config: {{\"type\":\"set_config\",\"config\":{{...}}}}");
 
     let mut processor = Processor::new(initial_config);
@@ -86,7 +86,7 @@ fn start_control_socket(
     if let Ok(metadata) = fs::symlink_metadata(path) {
         if metadata.file_type().is_socket() {
             if UnixStream::connect(path).is_ok() {
-                anyhow::bail!("EventCamera service уже работает и использует socket: {}", path.display());
+                anyhow::bail!("RetinaForge service уже работает и использует socket: {}", path.display());
             }
             fs::remove_file(path).with_context(|| format!("Не удалось удалить устаревший socket {}", path.display()))?;
         } else {

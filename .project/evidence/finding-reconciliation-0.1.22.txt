@@ -1,0 +1,17 @@
+RetinaForge 0.1.22 finding reconciliation
+
+Closed against reviewed evidence EVD-PEMS-022:
+- FND-ACTION-PIN: full-SHA action pinning and static policy checks are present.
+- FND-SBOM: dependency audit, license/source policy, SPDX SBOM and release attestation workflows are present. Actual cargo scanners were not run locally.
+- FND-FRESHNESS: path-to-control impact mapping and evidence invalidation are implemented and regression-tested.
+- FND-AUDIT-WORKFLOW: complete audit lifecycle is implemented and regression-tested.
+- FND-EVIDENCE-INTEGRITY: local evidence digest, verification, reviewer-gated review and invalidation are implemented and regression-tested.
+
+Kept open:
+- FND-LOCKFILE: Cargo.lock is not committed. Dependency resolution can differ between independent CI runs. This requires a real Cargo dependency resolution/build review before closure.
+
+Control register:
+- No product control was marked PASSED by this management-system audit. The existing product controls remain NOT_CONFIGURED pending their own product-specific verification and evidence.
+
+Audit boundary:
+- This audit verifies the PEMS tooling and its repository records, not the physical accuracy, capture compatibility, runtime reliability, or performance of the RetinaForge Rust application.

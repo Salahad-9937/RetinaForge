@@ -1,0 +1,26 @@
+RetinaForge 0.1.25 — Cargo dependency lifecycle correction
+
+Scope
+- Remove the custom lockfile bootstrap that fetched Cargo.lock from a GitHub commit, checked a Git blob SHA-1, and rewrote workspace package versions.
+- Restore Cargo-native dependency resolution from Cargo.toml and .cargo/config.toml.
+- Preserve the Rust 1.88.0 project toolchain and configure Cargo's incompatible-rust-versions fallback.
+- Make CI/release perform a normal Cargo build before using --locked for later checks in the same job.
+- Organize scripts and regression tests by responsibility.
+
+Implemented behavior
+- scripts/application/build.sh invokes cargo build --release --workspace without a precondition on Cargo.lock and without --locked.
+- Cargo creates Cargo.lock when it is absent; no project script downloads, fabricates, or rewrites the file.
+- scripts/application/verify.sh performs a normal initial build before locked checks.
+- CI and release workflows run cargo build --workspace before locked audit, deny, SBOM, test, and release-build operations.
+- Rust toolchain and workspace rust-version are 1.88.0 / 1.88.
+- scripts are grouped into application, ci, engineering, and tests/application|ci|engineering.
+
+Regression evidence
+- Application script tests: Cargo lockfile lifecycle fixture and run diagnostics/argument forwarding.
+- CI policy tests: clean checkout without Cargo.lock accepted; floating actions, persisted credentials, missing audit/SBOM, excessive CI permissions, and missing Cargo dependency-resolution step rejected.
+- Engineering regression tests cover project state, PEMS registers, impact invalidation, audit lifecycle, dependency workflow, policy, recovery, and transaction integrity.
+
+Validation boundary
+- Bash syntax checks and Bash regression tests were executed locally.
+- Rust compiler, Cargo, rustfmt, Clippy, cargo-audit, and cargo-deny are unavailable in this editing environment. No Rust compilation or dependency-resolution result is claimed.
+- GitHub repository and remote state were not modified.

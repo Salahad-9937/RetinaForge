@@ -58,15 +58,15 @@ fn main() -> Result<()> {
     } else {
         let options = eframe::NativeOptions {
             viewport: eframe::egui::ViewportBuilder::default()
-                .with_title("EventCamera")
+                .with_title("RetinaForge")
                 .with_inner_size([1280.0, 820.0])
                 .with_min_inner_size([720.0, 480.0]),
             ..Default::default()
         };
         eframe::run_native(
-            "EventCamera",
+            "RetinaForge",
             options,
-            Box::new(|cc| Ok(Box::new(ui::EventCameraApp::new(cc)))),
+            Box::new(|cc| Ok(Box::new(ui::RetinaForgeApp::new(cc)))),
         ).map_err(|error| anyhow::anyhow!(error.to_string()))
     }
 }

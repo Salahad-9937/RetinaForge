@@ -1,0 +1,33 @@
+RetinaForge 0.1.24 — local bootstrap and engineering-management regression evidence
+
+Scope:
+- Reviewed the read-only GitHub main baseline and the 0.1.23 archive.
+- Confirmed the main Cargo.lock dependency graph includes ashpd 0.14.3, uuid 1.29.3, zbus 6.6.0, zbus_macros 6.6.0, and zbus_utils 6.2.0; these packages require Rust 1.89.
+- Aligned workspace rust-version and rust-toolchain.toml to Rust 1.89.0.
+- Added Cargo resolver MSRV fallback so initial lockfile generation selects dependencies compatible with the declared toolchain.
+- Updated install-deps.sh to install the project-pinned toolchain without changing the user's global rustup default.
+- Updated build.sh and verify.sh to generate Cargo.lock once when absent and use --locked for all subsequent Cargo operations.
+- Fixed policy.sh no-argument behavior and added regression coverage.
+
+Executed checks:
+- Bash syntax: 21 scripts passed.
+- Project manager regression suite: 45 checks passed.
+- PEMS regression suite: 24 checks passed.
+- Audit regression suite: 12 checks passed.
+- Workflow regression suite: 10 checks passed.
+- Policy regression suite: 10 checks passed.
+- Supply-chain regression suite: 17 checks passed.
+- Recovery regression suite: 14 checks passed.
+- Build bootstrap regression suite: 2 checks passed.
+- Total integrated management checks: 134 passed.
+- project.sh validate: PASS.
+- pems.sh validate: PASS.
+- pems.sh trace check: PASS (0 requirements registered; 0 traceability gaps).
+- JSON configuration validation: PASS.
+- CI, release, and Dependabot YAML parsing: PASS.
+
+Not executed / not claimed:
+- No Rust compiler or Cargo is installed in the editing environment.
+- No Cargo.lock was generated here.
+- Rust formatting, Clippy, unit tests, release build, cargo-audit, and cargo-deny were not run.
+- PEMS-010 remains IN_PROGRESS until the first local lockfile generation, review, locked Rust validation, and inclusion of Cargo.lock in the user's commit.

@@ -1,0 +1,17 @@
+RetinaForge 0.1.22 integrated PEMS audit - final rerun
+All 45 regression checks passed.
+PEMS regression tests: 24 passed
+Audit regression tests: 12 passed
+Workflow regression tests: 10 passed
+Policy regression tests: 9 passed
+Supply-chain tests: 12 passed, 0 failed
+Resilience regression tests: 14 passed
+
+Static checks: bash syntax (20 scripts), supply-chain policy, project validation, PEMS validation, policy validation, evidence validation, traceability, JSON configuration, GitHub Actions/Dependabot YAML: all PASS.
+
+Recovery tests include invalid-state archive rejection, symlink archive rejection, active-state preservation, and project/PEMS/evidence lock inode continuity across restore.
+
+Known unresolved item: FND-LOCKFILE remains OPEN; Cargo.lock is not committed, so dependency resolution may differ between independent CI runs.
+Rust build, Clippy, Cargo audit, Cargo deny, and Rust tests were not run locally because cargo/rustc are unavailable.
+
+Audit boundary: this verifies PEMS tooling and repository records, not Rust runtime correctness, capture compatibility, physical sensor accuracy, or product performance.

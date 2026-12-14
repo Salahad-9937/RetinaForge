@@ -133,7 +133,7 @@ impl ProcessingWorker {
     }
 }
 
-pub struct EventCameraApp {
+pub struct RetinaForgeApp {
     config: ProcessingConfig,
     capture: Option<CaptureHandle>,
     processing: Option<ProcessingWorker>,
@@ -156,7 +156,7 @@ pub struct EventCameraApp {
     texture_upload_us: u64,
 }
 
-impl EventCameraApp {
+impl RetinaForgeApp {
     pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
         let config_path = config_path();
         let settings = fs::read(&config_path).ok()
@@ -280,13 +280,13 @@ impl EventCameraApp {
     }
 }
 
-impl eframe::App for EventCameraApp {
+impl eframe::App for RetinaForgeApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.receive_processed();
         if self.texture_dirty { self.update_texture(ctx); }
         egui::TopBottomPanel::top("toolbar").show(ctx, |ui| {
             ui.horizontal(|ui| {
-                ui.heading("EventCamera");
+                ui.heading("RetinaForge");
                 ui.separator();
                 let mut view_changed = false;
                 view_changed |= ui.selectable_value(&mut self.view_mode, ViewMode::Source, "Исходник").changed();
